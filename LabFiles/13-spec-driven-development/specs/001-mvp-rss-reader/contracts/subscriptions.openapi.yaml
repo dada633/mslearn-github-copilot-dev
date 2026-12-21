@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: MVP RSS Reader Subscriptions API
+  version: 1.0.0
+paths:
+  /api/subscriptions:
+    get:
+      summary: Get current subscriptions
+      description: Returns all subscriptions added during the current backend process session.
+      responses:
+        '200':
+          description: Current subscription list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+    post:
+      summary: Add a subscription
+      description: Adds a submitted feed URL to the current in-memory subscription list without fetching or parsing the feed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - url
+              properties:
+                url:
+                  type: string
+      responses:
+        '200':
+          description: Updated subscription list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
