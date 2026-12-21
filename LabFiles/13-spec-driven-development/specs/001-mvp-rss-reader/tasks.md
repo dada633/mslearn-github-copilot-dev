@@ -18,10 +18,10 @@
 
 **Purpose**: Create the two-project solution structure selected by the implementation plan.
 
-- [ ] T001 Create the repository-level solution and project folders for `backend/RSSFeedReader.Api/`, `frontend/RSSFeedReader.UI/`, and `tests/` per `plan.md`.
-- [ ] T002 [P] Create the ASP.NET Core Web API project in `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`.
-- [ ] T003 [P] Create the Blazor WebAssembly project in `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`.
-- [ ] T004 Add both projects to the repository solution file at `RSSFeedReader.sln`.
+- [x] T001 Create the repository-level solution and project folders for `backend/RSSFeedReader.Api/`, `frontend/RSSFeedReader.UI/`, and `tests/` per `plan.md`.
+- [x] T002 [P] Create the ASP.NET Core Web API project in `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj`.
+- [x] T003 [P] Create the Blazor WebAssembly project in `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`.
+- [x] T004 Add both projects to the repository solution file at `RSSFeedReader.sln`.
 
 ---
 
@@ -31,15 +31,15 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 [P] Configure the backend launch URL in `backend/RSSFeedReader.Api/Properties/launchSettings.json` to `http://localhost:5151`.
-- [ ] T006 [P] Configure the frontend launch URL in `frontend/RSSFeedReader.UI/Properties/launchSettings.json` to `http://localhost:5213`.
-- [ ] T007 [P] Configure the backend CORS policy in `backend/RSSFeedReader.Api/Program.cs` to allow `http://localhost:5213`.
-- [ ] T008 [P] Configure the frontend API base URL in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json` as `http://localhost:5151/api/`.
-- [ ] T009 [P] Configure the frontend HTTP client in `frontend/RSSFeedReader.UI/Program.cs` to read `ApiBaseUrl` from configuration with the documented localhost fallback.
-- [ ] T010 [P] Remove template demo pages `Home.razor`, `Counter.razor`, and `Weather.razor` from `frontend/RSSFeedReader.UI/Pages/`.
-- [ ] T011 [P] Update `frontend/RSSFeedReader.UI/Layout/NavMenu.razor` to remove links to deleted demo pages and show only MVP navigation.
-- [ ] T012 [P] Verify that `frontend/RSSFeedReader.UI/Pages/` contains only MVP pages and that exactly one page uses `@page "/"`.
-- [ ] T013 Build `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` and `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj` to verify foundational configuration and routing cleanup.
+- [x] T005 [P] Configure the backend launch URL in `backend/RSSFeedReader.Api/Properties/launchSettings.json` to `http://localhost:5151`.
+- [x] T006 [P] Configure the frontend launch URL in `frontend/RSSFeedReader.UI/Properties/launchSettings.json` to `http://localhost:5213`.
+- [x] T007 [P] Configure the backend CORS policy in `backend/RSSFeedReader.Api/Program.cs` to allow `http://localhost:5213`.
+- [x] T008 [P] Configure the frontend API base URL in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json` as `http://localhost:5151/api/`.
+- [x] T009 [P] Configure the frontend HTTP client in `frontend/RSSFeedReader.UI/Program.cs` to read `ApiBaseUrl` from configuration with the documented localhost fallback.
+- [x] T010 [P] Remove template demo pages `Home.razor`, `Counter.razor`, and `Weather.razor` from `frontend/RSSFeedReader.UI/Pages/`.
+- [x] T011 [P] Update `frontend/RSSFeedReader.UI/Layout/NavMenu.razor` to remove links to deleted demo pages and show only MVP navigation.
+- [x] T012 [P] Verify that `frontend/RSSFeedReader.UI/Pages/` contains only MVP pages and that exactly one page uses `@page "/"`.
+- [x] T013 Build `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` and `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj` to verify foundational configuration and routing cleanup.
 
 **Checkpoint**: Backend/frontend foundation is configured, template routes are removed, and both projects build.
 
@@ -53,13 +53,13 @@
 
 ### Implementation for User Story 1
 
-- [ ] T014 [US1] Implement the process-local subscription collection in `backend/RSSFeedReader.Api/Program.cs` so it starts empty and lasts for the backend process lifetime.
-- [ ] T015 [US1] Implement `POST /api/subscriptions` in `backend/RSSFeedReader.Api/Program.cs` to append the submitted `Subscription.URL` value from `data-model.md` and return the updated list without feed fetching or parsing.
-- [ ] T016 [P] [US1] Implement `SubscriptionService.AddAsync` in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` to POST a URL to `POST /api/subscriptions`.
-- [ ] T017 [P] [US1] Create the root subscription page in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` with a URL input and add button.
-- [ ] T018 [US1] Wire the add button in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` to `SubscriptionService.AddAsync` and refresh the displayed list after a successful add.
-- [ ] T019 [US1] Display the newly added URL in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` immediately after submission without a page reload.
-- [ ] T020 [US1] Verify the P1 add flow against acceptance scenarios 1-3 in `specs/001-mvp-rss-reader/spec.md`.
+- [x] T014 [US1] Implement the process-local subscription collection in `backend/RSSFeedReader.Api/Program.cs` so it starts empty and lasts for the backend process lifetime.
+- [x] T015 [US1] Implement `POST /api/subscriptions` in `backend/RSSFeedReader.Api/Program.cs` to append the submitted `Subscription.URL` value from `data-model.md` and return the updated list without feed fetching or parsing.
+- [x] T016 [P] [US1] Implement `SubscriptionService.AddAsync` in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` to POST a URL to `POST /api/subscriptions`.
+- [x] T017 [P] [US1] Create the root subscription page in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` with a URL input and add button.
+- [x] T018 [US1] Wire the add button in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` to `SubscriptionService.AddAsync` and refresh the displayed list after a successful add.
+- [x] T019 [US1] Display the newly added URL in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` immediately after submission without a page reload.
+- [x] T020 [US1] Verify the P1 add flow against acceptance scenarios 1-3 in `specs/001-mvp-rss-reader/spec.md`.
 
 **Checkpoint**: User Story 1 is complete and independently demonstrable as the MVP add-subscription flow.
 
