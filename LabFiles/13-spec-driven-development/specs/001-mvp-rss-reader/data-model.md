@@ -10,17 +10,19 @@ The MVP has one entity: a subscription representing a feed URL supplied by the u
 
 ### Validation Rules
 
-- The MVP does not validate URL syntax or feed format.
-- A submitted value is accepted as a subscription URL.
+- The MVP requires a non-empty absolute HTTP or HTTPS URL.
+- The MVP validates URL syntax only; it does not verify that the URL serves an RSS or Atom feed.
+- Surrounding whitespace is trimmed before validation and storage.
 - The MVP does not require de-duplication.
-- The MVP does not define trimming behavior for surrounding whitespace.
 
 ### Lifecycle
 
 1. The user submits a URL.
-2. The URL is added to the process-local subscription collection.
-3. The current collection is returned to the frontend.
-4. The collection is discarded when the backend process stops or restarts.
+2. The MVP trims and validates the URL as an absolute HTTP or HTTPS URI.
+3. If validation fails, the URL is rejected and the collection is unchanged.
+4. If validation succeeds, the URL is added to the process-local subscription collection.
+5. The current collection is returned to the frontend.
+6. The collection is discarded when the backend process stops or restarts.
 
 ### Relationships
 

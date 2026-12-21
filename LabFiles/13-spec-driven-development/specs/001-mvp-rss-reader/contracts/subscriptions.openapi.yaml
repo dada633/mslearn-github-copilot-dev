@@ -30,6 +30,9 @@ paths:
               properties:
                 url:
                   type: string
+                  format: uri
+                  pattern: '^https?://'
+                  description: A non-empty absolute HTTP or HTTPS URL.
       responses:
         '200':
           description: Updated subscription list
@@ -39,3 +42,14 @@ paths:
                 type: array
                 items:
                   type: string
+        '400':
+          description: The submitted URL is empty, malformed, or is not an HTTP(S) URL.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string

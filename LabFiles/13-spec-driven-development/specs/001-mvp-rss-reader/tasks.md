@@ -54,12 +54,12 @@
 ### Implementation for User Story 1
 
 - [x] T014 [US1] Implement the process-local subscription collection in `backend/RSSFeedReader.Api/Program.cs` so it starts empty and lasts for the backend process lifetime.
-- [x] T015 [US1] Implement `POST /api/subscriptions` in `backend/RSSFeedReader.Api/Program.cs` to append the submitted `Subscription.URL` value from `data-model.md` and return the updated list without feed fetching or parsing.
-- [x] T016 [P] [US1] Implement `SubscriptionService.AddAsync` in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` to POST a URL to `POST /api/subscriptions`.
-- [x] T017 [P] [US1] Create the root subscription page in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` with a URL input and add button.
+- [x] T015 [US1] Implement `POST /api/subscriptions` in `backend/RSSFeedReader.Api/Program.cs` to trim and validate the submitted `Subscription.URL` value from `data-model.md`, append valid HTTP(S) URLs, and return the updated list without feed fetching or parsing.
+- [x] T016 [P] [US1] Implement `SubscriptionService.AddAsync` in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` to validate absolute HTTP(S) URLs and POST valid URLs to `POST /api/subscriptions`.
+- [x] T017 [P] [US1] Create the root subscription page in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` with a URL input, add button, and validation error message.
 - [x] T018 [US1] Wire the add button in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` to `SubscriptionService.AddAsync` and refresh the displayed list after a successful add.
 - [x] T019 [US1] Display the newly added URL in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` immediately after submission without a page reload.
-- [x] T020 [US1] Verify the P1 add flow against acceptance scenarios 1-3 in `specs/001-mvp-rss-reader/spec.md`.
+- [x] T020 [US1] Verify the P1 add flow against acceptance scenarios 1-4 in `specs/001-mvp-rss-reader/spec.md`, including rejection of empty, blank, malformed, and non-HTTP(S) values.
 
 **Checkpoint**: User Story 1 is complete and independently demonstrable as the MVP add-subscription flow.
 
@@ -95,7 +95,7 @@
 - [ ] T029 [P] Verify `backend/RSSFeedReader.Api/Properties/launchSettings.json` and `frontend/RSSFeedReader.UI/Properties/launchSettings.json` start without errors on ports `5151` and `5213`.
 - [ ] T030 [P] Verify the browser console has no connection errors while loading `http://localhost:5213` from `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`.
 - [ ] T031 Run the end-to-end validation scenarios in `specs/001-mvp-rss-reader/quickstart.md`.
-- [ ] T032 [P] Verify in `specs/001-mvp-rss-reader/spec.md` that the MVP does not fetch or parse feed content, validate URLs, persist subscriptions, or expose removal behavior.
+- [ ] T032 [P] Verify in `specs/001-mvp-rss-reader/spec.md` that the MVP does not fetch or parse feed content, verify feed format, persist subscriptions, or expose removal behavior.
 - [ ] T033 [P] Verify that restarting the backend clears the in-memory subscription list, as defined by `specs/001-mvp-rss-reader/data-model.md`.
 - [ ] T034 [P] Review `specs/001-mvp-rss-reader/contracts/subscriptions.openapi.yaml` against the implemented `GET /api/subscriptions` and `POST /api/subscriptions` behavior.
 
@@ -172,4 +172,4 @@ T023: Load the current subscription list when frontend/RSSFeedReader.UI/Pages/Su
 - Tasks marked `[P]` use different files and have no dependency on incomplete tasks.
 - User Story tasks must have `[US1]` or `[US2]` labels.
 - Exact file paths are included for every task.
-- The MVP intentionally avoids feed fetching, parsing, persistence, URL validation, removal, and error handling.
+- The MVP intentionally avoids feed fetching, parsing, persistence, feed-format verification, and removal; it validates URL syntax only.

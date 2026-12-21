@@ -4,7 +4,7 @@
 
 ## Summary
 
-Build a minimal single-user RSS/Atom subscription manager with an ASP.NET Core Web API backend and a Blazor WebAssembly frontend. The MVP allows a user to submit a feed URL, stores subscriptions in memory, and immediately displays the current session's subscription list. Feed fetching, parsing, persistence, removal, validation, and error handling are excluded.
+Build a minimal single-user RSS/Atom subscription manager with an ASP.NET Core Web API backend and a Blazor WebAssembly frontend. The MVP allows a user to submit a feed URL, validates that it is a non-empty absolute HTTP(S) URL, stores subscriptions in memory, and immediately displays the current session's subscription list. Feed fetching, parsing, persistence, removal, and feed-format verification are excluded.
 
 ## Technical Context
 
@@ -25,7 +25,7 @@ Build a minimal single-user RSS/Atom subscription manager with an ASP.NET Core W
 **Constraints**:
 
 - No feed fetching or parsing
-- No URL validation or malformed-URL handling
+- URL syntax validation only; no feed verification or malformed-feed handling
 - No persistence across application restarts
 - No external services or database
 - Keep the UI simple and functional
@@ -95,13 +95,13 @@ tests/
 - Expose a small subscription API.
 - Keep subscriptions in a process-local in-memory collection.
 - Return the current collection for list requests.
-- Add submitted URLs to the collection without fetching or parsing their content.
+- Validate submitted URLs as absolute HTTP(S) URIs, then add valid URLs to the collection without fetching or parsing their content.
 - Configure CORS for the frontend's configured localhost origin.
 
 ### Frontend
 
 - Provide a root subscription page with a URL input and add button.
-- Call the backend API to add a URL.
+- Validate the URL in the UI and call the backend API to add a valid URL.
 - Refresh the displayed list after a successful add.
 - Display a simple empty state when no subscriptions exist.
 - Read the API base URL from `wwwroot/appsettings.json`.

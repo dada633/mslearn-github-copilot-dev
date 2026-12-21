@@ -38,13 +38,13 @@
 - A single endpoint that both adds and returns the list: rejected because separate operations map more clearly to the two responsibilities and future API growth.
 - GraphQL: rejected because the MVP has only two simple operations and does not need a query language.
 
-## Decision: No URL validation or feed operations
+## Decision: Validate URL syntax but do not perform feed operations
 
-**Rationale**: The stakeholder documents explicitly assume valid URLs and require no feed fetching or parsing. The MVP should therefore store the submitted text as a subscription without network operations or feed-specific validation.
+**Rationale**: The MVP must reject empty, blank, malformed, and non-HTTP(S) values without performing feed fetching or parsing. URL syntax validation keeps the UI and API safe while preserving the MVP's no-network scope.
 
 **Alternatives considered**:
 
-- Validate URL syntax: rejected because the stakeholder scope says no validation is required.
+- Validate feed reachability or format: rejected because feed fetching and parsing are explicitly deferred.
 - Fetch the feed to verify it: rejected because feed fetching is explicitly deferred.
 - Parse RSS or Atom: rejected because parsing is explicitly deferred.
 

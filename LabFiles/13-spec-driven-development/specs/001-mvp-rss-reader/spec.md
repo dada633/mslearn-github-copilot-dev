@@ -23,6 +23,7 @@ A user opens the RSS reader and enters the URL of an RSS or Atom feed. After sub
 1. **Given** the application is running with no subscriptions, **When** the user enters a valid RSS or Atom feed URL and submits it, **Then** the URL is added to the subscription list.
 2. **Given** the application already has one subscription, **When** the user submits another valid feed URL, **Then** both URLs appear in the subscription list.
 3. **Given** the user has entered a feed URL, **When** the user submits it, **Then** the subscription list updates without requiring a page reload or a separate refresh action.
+4. **Given** the user enters an empty, blank, malformed, or non-HTTP(S) value, **When** the user submits it, **Then** the value is rejected and the subscription list does not change.
 
 ---
 
@@ -44,8 +45,9 @@ A user can view the subscriptions that have been added during the current applic
 
 ### Edge Cases
 
-- A URL is submitted with surrounding whitespace; the MVP does not define trimming or validation behavior.
-- A blank URL is submitted; the MVP assumes users provide valid URLs and does not require error handling.
+- A URL is submitted with surrounding whitespace; the MVP trims it before validating and storing it.
+- A blank URL is submitted; the MVP rejects it and leaves the subscription list unchanged.
+- A malformed or non-HTTP(S) URL is submitted; the MVP rejects it without fetching or parsing feed content.
 - The same URL is submitted more than once; the MVP does not require de-duplication.
 - The application closes or restarts; subscriptions are not retained because MVP storage is in-memory only.
 
@@ -61,7 +63,7 @@ A user can view the subscriptions that have been added during the current applic
 - **FR-006**: System MUST retain subscriptions only in memory for the duration of the application session.
 - **FR-007**: System MUST NOT fetch feed content in the MVP.
 - **FR-008**: System MUST NOT parse RSS or Atom feed content in the MVP.
-- **FR-009**: System MUST NOT validate feed URLs in the MVP.
+- **FR-009**: System MUST reject empty, blank, malformed, and non-HTTP(S) URL values without changing the subscription list.
 - **FR-010**: System MUST NOT require error handling for network or feed-processing failures in the MVP.
 
 ### Key Entities *(include if feature involves data)*
@@ -81,7 +83,7 @@ A user can view the subscriptions that have been added during the current applic
 ### Assumptions
 
 - The application is used by a single user on a local machine.
-- The user provides valid RSS or Atom feed URLs.
+- The user may submit invalid values, which the MVP rejects using URL syntax validation only.
 - The MVP is evaluated while the application is running in the same session.
 - The subscription list is intentionally temporary and is reset when the application closes or restarts.
 - The MVP is a proof of concept, so a simple and functional interface is sufficient.
@@ -90,7 +92,7 @@ A user can view the subscriptions that have been added during the current applic
 
 - Fetching or parsing RSS/Atom content
 - Displaying feed items, titles, links, summaries, or full content
-- URL validation or malformed-URL error handling
+- Feed verification or feed-format validation
 - Persistence across application restarts
 - Removing subscriptions
 - Automatic or manual feed refresh

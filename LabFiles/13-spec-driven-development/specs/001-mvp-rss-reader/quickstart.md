@@ -39,7 +39,15 @@ Validate the MVP end-to-end: add a feed URL through the Blazor UI and confirm th
 2. Submit it.
 3. Confirm both URLs appear in the list.
 
-### Scenario 3: Verify in-memory behavior
+### Scenario 3: Reject invalid values
+
+1. Submit an empty value.
+2. Submit a blank value containing only whitespace.
+3. Submit a malformed value such as `not-a-url`.
+4. Submit a non-HTTP(S) value such as `ftp://example.com/feed.xml`.
+5. Confirm that the subscription list does not change and that an error message is shown.
+
+### Scenario 4: Verify in-memory behavior
 
 1. Stop the backend process.
 2. Restart the backend.
@@ -53,6 +61,7 @@ Validate the MVP end-to-end: add a feed URL through the Blazor UI and confirm th
 - The backend CORS policy allows the frontend origin.
 - The frontend has only one root route.
 - No feed content is fetched or parsed.
+- Empty, blank, malformed, and non-HTTP(S) values are rejected.
 - No subscription is persisted across backend restarts.
 
 ## API Validation
